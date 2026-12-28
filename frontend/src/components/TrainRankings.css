@@ -1,0 +1,356 @@
+/* Rankings page — rebuilt from scratch (rg- prefix). Shell vars optional via fallbacks */
+
+.rg-page {
+  min-height: 100vh;
+  background: transparent;
+}
+
+.rg-main {
+  padding-bottom: 2.5rem;
+}
+
+.rg-head {
+  margin-bottom: 1.5rem;
+}
+
+.rg-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.35rem;
+  letter-spacing: -0.02em;
+}
+
+.rg-sub {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #64748b;
+}
+
+.rg-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  gap: 1rem;
+  color: #0f766e;
+}
+
+.rg-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(13, 148, 136, 0.25);
+  border-top-color: #0d9488;
+  border-radius: 50%;
+  animation: rg-spin 0.85s linear infinite;
+}
+
+@keyframes rg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rg-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 10px;
+  color: #92400e;
+}
+
+.rg-alert p {
+  margin: 0;
+  flex: 1;
+  min-width: 200px;
+}
+
+.rg-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-size: 0.9rem;
+}
+
+.rg-btn--primary {
+  background: var(--shell-gradient-accent, linear-gradient(135deg, #0d9488, #059669));
+  color: #fff;
+}
+
+.rg-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.rg-kpi {
+  background: var(--shell-card-bg, rgba(255, 255, 255, 0.94));
+  backdrop-filter: var(--shell-blur, blur(12px));
+  border: 1px solid var(--shell-card-border-light, rgba(13, 148, 136, 0.2));
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: var(--shell-card-shadow, 0 4px 24px rgba(15, 23, 42, 0.06));
+}
+
+.rg-kpi__v {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0d9488;
+}
+
+.rg-kpi__l {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin-top: 0.2rem;
+}
+
+.rg-kpi--featured .rg-kpi__l {
+  margin-top: 0;
+  margin-bottom: 0.35rem;
+}
+
+.rg-kpi__name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.rg-kpi--featured {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.14), rgba(5, 150, 105, 0.1));
+}
+
+.rg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.rg-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rg-chip {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--shell-card-border-light, rgba(13, 148, 136, 0.2));
+  background: var(--shell-card-bg, rgba(255, 255, 255, 0.94));
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.rg-chip--on {
+  background: var(--shell-gradient-accent, linear-gradient(135deg, #0d9488, #059669));
+  color: #fff;
+  border-color: transparent;
+}
+
+.rg-search-label {
+  flex: 1;
+  min-width: 200px;
+  max-width: 360px;
+}
+
+.rg-search {
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--shell-card-border-light, rgba(13, 148, 136, 0.2));
+  border-radius: 10px;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.rg-search:focus {
+  outline: none;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+.rg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.rg-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  background: var(--shell-card-bg, rgba(255, 255, 255, 0.94));
+  border: 1px solid var(--shell-card-border-light, rgba(13, 148, 136, 0.2));
+  border-radius: 12px;
+  color: #64748b;
+}
+
+.rg-ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.rg-li {
+  background: var(--shell-card-bg, rgba(255, 255, 255, 0.94));
+  backdrop-filter: var(--shell-blur, blur(12px));
+  border: 1px solid var(--shell-card-border-light, rgba(13, 148, 136, 0.2));
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  box-shadow: var(--shell-card-shadow, 0 4px 24px rgba(15, 23, 42, 0.06));
+}
+
+.rg-li-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.rg-rank {
+  font-size: 1.35rem;
+  font-weight: 700;
+  min-width: 2.25rem;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.rg-train {
+  flex: 1;
+  min-width: 160px;
+}
+
+.rg-train-name {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.rg-train-meta {
+  margin: 0 0 0.15rem;
+  font-size: 0.8rem;
+  color: #0d9488;
+  font-weight: 600;
+}
+
+.rg-train-route {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.rg-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.rg-pill {
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rg-pill--ok {
+  background: rgba(34, 197, 94, 0.15);
+  color: #15803d;
+}
+
+.rg-pill--warn {
+  background: rgba(234, 179, 8, 0.2);
+  color: #a16207;
+}
+
+.rg-pill--mid {
+  background: rgba(249, 115, 22, 0.15);
+  color: #c2410c;
+}
+
+.rg-pill--bad {
+  background: rgba(239, 68, 68, 0.15);
+  color: #b91c1c;
+}
+
+.rg-pill--trend-up {
+  background: rgba(34, 197, 94, 0.12);
+  color: #166534;
+}
+
+.rg-pill--trend-down {
+  background: rgba(239, 68, 68, 0.12);
+  color: #991b1b;
+}
+
+.rg-pill--trend-flat {
+  background: rgba(100, 116, 139, 0.12);
+  color: #475569;
+}
+
+.rg-dl {
+  margin: 0;
+  padding: 0.55rem 0 0;
+  border-top: 1px solid rgba(13, 148, 136, 0.18);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.35rem 1rem;
+}
+
+.rg-dl-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.rg-dl-row dt {
+  margin: 0;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.rg-dl-row dd {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+@media (max-width: 520px) {
+  .rg-li-top {
+    flex-direction: column;
+  }
+
+  .rg-tags {
+    width: 100%;
+  }
+}

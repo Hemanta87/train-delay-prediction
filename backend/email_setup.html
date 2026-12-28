@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Notification Setup</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        .steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        .steps li {
+            counter-increment: step-counter;
+            margin-bottom: 1rem;
+            padding-left: 3rem;
+            position: relative;
+        }
+        .steps li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #667eea;
+            color: white;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #e91e63;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📧 Email Notification Setup</h1>
+
+        <!-- Step 1: Configure Email -->
+        <div class="card">
+            <h2>Step 1: Configure Your Email</h2>
+            <div class="info-box">
+                <strong>📝 Instructions:</strong>
+                <ol class="steps">
+                    <li>Open <code>backend/.env</code> file</li>
+                    <li>Replace <code>your-email@gmail.com</code> with your Gmail address</li>
+                    <li>Replace <code>your-app-password-here</code> with your Gmail App Password</li>
+                    <li>Save the file and restart the backend server</li>
+                </ol>
+            </div>
+            <div class="info-box">
+                <strong>🔑 How to Get Gmail App Password:</strong>
+                <ol class="steps">
+                    <li>Go to: <a href="https://myaccount.google.com/security" target="_blank">Google Account Security</a></li>
+                    <li>Enable 2-Step Verification (if not enabled)</li>
+                    <li>Go to: <a href="https://myaccount.google.com/apppasswords" target="_blank">App Passwords</a></li>
+                    <li>Generate password for "Mail"</li>
+                    <li>Copy the 16-character password</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Step 2: Test Email -->
+        <div class="card">
+            <h2>Step 2: Test Email Notification</h2>
+            <form id="testEmailForm">
+                <div class="form-group">
+                    <label for="recipientEmail">Your Email (to receive test):</label>
+                    <input type="email" id="recipientEmail" placeholder="your-email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="trainName">Train Name:</label>
+                    <input type="text" id="trainName" value="Rajdhani Express" required>
+                </div>
+                <div class="form-group">
+                    <label for="trainId">Train ID:</label>
+                    <input type="text" id="trainId" value="12951" required>
+                </div>
+                <div class="form-group">
+                    <label for="delay">Delay (minutes):</label>
+                    <input type="number" id="delay" value="25" min="5" max="120" required>
+                </div>
+                <button type="submit" class="btn">🚀 Send Test Email</button>
+            </form>
+            <div id="testMessage" class="message"></div>
+        </div>
+
+        <!-- Step 3: Register Email -->
+        <div class="card">
+            <h2>Step 3: Register Email for Automatic Notifications</h2>
+            <form id="registerEmailForm">
+                <div class="form-group">
+                    <label for="username">Your Username:</label>
+                    <input type="text" id="username" placeholder="Enter your app username" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email Address:</label>
+                    <input type="email" id="registerEmail" placeholder="your-email@example.com" required>
+                </div>
+                <button type="submit" class="btn">📧 Register Email</button>
+            </form>
+            <div id="registerMessage" class="message"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        // Test Email Form
+        document.getElementById('testEmailForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const messageDiv = document.getElementById('testMessage');
+            const btn = e.target.querySelector('button');
+            
+            btn.disabled = true;
+            btn.textContent = '⏳ Sending...';
+            
+            try {
+                const response = await fetch(`${API_URL}/test-email`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: document.getElementById('recipientEmail').value,
+                        train_name: document.getElementById('trainName').value,
+                        train_id: document.getElementById('trainId').value,
+                        delay: parseInt(document.getElementById('delay').value)
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    messageDiv.className = 'message success';
+                    messageDiv.textContent = `✅ ${data.message} - Check your inbox!`;
+                } else {
+                    messageDiv.className = 'message error';
+                    messageDiv.textContent = `❌ Error: ${data.error}`;
+                }
+            } catch (error) {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = `❌ Failed: ${error.message}`;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🚀 Send Test Email';
+            }
+        });
+
+        // Register Email Form
+        document.getElementById('registerEmailForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const messageDiv = document.getElementById('registerMessage');
+            const btn = e.target.querySelector('button');
+            
+            btn.disabled = true;
+            btn.textContent = '⏳ Registering...';
+            
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('registerEmail').value;
+            
+            try {
+                const response = await fetch(`${API_URL}/user/${username}/email`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    messageDiv.className = 'message success';
+                    messageDiv.textContent = `✅ ${data.message} - You will now receive email notifications!`;
+                } else {
+                    messageDiv.className = 'message error';
+                    messageDiv.textContent = `❌ Error: ${data.error}`;
+                }
+            } catch (error) {
+                messageDiv.className = 'message error';
+                messageDiv.textContent = `❌ Failed: ${error.message}`;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '📧 Register Email';
+            }
+        });
+    </script>
+</body>
+</html>
